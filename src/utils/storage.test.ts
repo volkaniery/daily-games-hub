@@ -43,7 +43,8 @@ describe('storage utilities', () => {
   it('loads the 3 personal games when storage is empty', () => {
     const games = loadGames();
     expect(games).toHaveLength(3);
-    expect(games.map((g) => g.id)).toEqual(['all-in', 'the-sweet-spot', 'constraint-squeeze']);
+    expect(games.map((g) => g.id)).toEqual(['all-in', 'the-sweet-spot', 'pinch']);
+    expect(games.map((g) => g.name)).toEqual(['All-In', 'The Sweet Spot', 'Pinch']);
   });
 
   it('persists and reloads custom games cleanly', () => {

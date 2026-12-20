@@ -68,7 +68,15 @@ export function loadGames(): DailyGame[] {
     const seen = new Set<string>();
     const sanitized: DailyGame[] = [];
     parsed.forEach((item, idx) => {
-      const game = sanitizeGame(item, idx);
+      let game = sanitizeGame(item, idx);
+      if (game && game.id === 'constraint-squeeze') {
+        game = {
+          ...game,
+          id: 'pinch',
+          name: game.name === 'Constraint Squeeze' ? 'Pinch' : game.name,
+          icon: '/icons/pinch.svg',
+        };
+      }
       if (game && !seen.has(game.id)) {
         seen.add(game.id);
         sanitized.push(game);
@@ -99,7 +107,11 @@ export function loadDailyProgress(todayKey: string = getLocalDateKey()): DailyPr
       return { date: todayKey, completedIds: [] };
     }
     const ids = Array.from(
-      new Set(parsed.completedIds.filter((id): id is string => typeof id === 'string')),
+      new Set(
+        parsed.completedIds
+          .filter((id): id is string => typeof id === 'string')
+          .map((id) => (id === 'constraint-squeeze' ? 'pinch' : id)),
+      ),
     );
     return { date: todayKey, completedIds: ids };
   } catch {
